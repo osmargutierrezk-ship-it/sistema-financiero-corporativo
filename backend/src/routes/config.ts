@@ -1,0 +1,4 @@
+import { Router } from 'express'; import { z } from 'zod'; import { prisma } from '../config/prisma.js'; import { requireAuth, requireRole } from '../middleware/auth.js';
+const r=Router(); r.use(requireAuth); const map:any={categories:prisma.expenseCategory,banks:prisma.bank,agencies:prisma.agency};
+for(const key of Object.keys(map)){ r.get(`/${key}`, async(_,res)=>res.json(await map[key].findMany({orderBy:{name:'asc'}}))); r.post(`/${key}`, requireRole('admin'), async(req,res)=>{const {name}=z.object({name:z.string().min(2)}).parse(req.body); res.status(201).json(await map[key].create({data:{name}}));}); r.put(`/${key}/:id`, requireRole('admin'), async(req,res)=>{const {name}=z.object({name:z.string().min(2)}).parse(req.body); res.json(await map[key].update({where:{id:req.params.id},data:{name}}));}); r.delete(`/${key}/:id`, requireRole('admin'), async(req,res)=>{await map[key].delete({where:{id:req.params.id}}); res.json({ok:true});}); }
+export default r;

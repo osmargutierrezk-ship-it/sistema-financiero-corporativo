@@ -1,0 +1,3 @@
+import crypto from 'crypto'; import { Request,Response,NextFunction } from 'express'; import { env } from '../config/env.js';
+export function issueCsrf(req:Request,res:Response){ const token=crypto.createHmac('sha256',env.csrfSecret).update(String(Date.now())+Math.random()).digest('hex'); res.cookie('csrf_token',token,{httpOnly:false,sameSite:'strict',secure:env.nodeEnv==='production'}); res.json({csrfToken:token}); }
+export function verifyCsrf(req:Request,res:Response,next:NextFunction){ if(['GET','HEAD','OPTIONS'].includes(req.method)) return next(); const header=req.header('x-csrf-token'); const cookie=req.cookies?.csrf_token; if(!header || !cookie || header!==cookie) return res.status(403).json({message:'Token CSRF inválido'}); next(); }

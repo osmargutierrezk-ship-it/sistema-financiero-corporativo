@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "Sistema Financiero Corporativo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000/api"
+    },
+    {
+      "key": "externalApiKey",
+      "value": "change_me"
+    },
+    {
+      "key": "csrfToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "CSRF",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/csrf"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"admin\", \"password\": \"Admin12345!\"}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Crear saldo externo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{externalApiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"usuario\": \"admin\", \"banco\": \"Banco Industrial\", \"saldoActual\": 250000, \"fechaHora\": \"2026-06-15T15:30:00Z\", \"secreto\": \"45238615\"}"
+        },
+        "url": "{{baseUrl}}/saldos"
+      }
+    },
+    {
+      "name": "Crear solicitud externa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{externalApiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"usuario\": \"admin\", \"fechaHora\": \"2026-06-15T08:00:00Z\", \"banco\": \"Banco Industrial\", \"agencia\": \"Agencia Central\", \"montoSolicitado\": 10000, \"categoriaGasto\": \"Combustible\"}"
+        },
+        "url": "{{baseUrl}}/solicitudes"
+      }
+    }
+  ]
+}

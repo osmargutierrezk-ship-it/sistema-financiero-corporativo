@@ -1,0 +1,4 @@
+import dotenv from 'dotenv'; dotenv.config();
+const required=['DATABASE_URL','JWT_SECRET','EXTERNAL_API_KEY'];
+for (const k of required) if(!process.env[k]) console.warn(`Variable pendiente: ${k}`);
+export const env={ nodeEnv:process.env.NODE_ENV||'development', port:Number(process.env.PORT||4000), databaseUrl:process.env.DATABASE_URL!, jwtSecret:process.env.JWT_SECRET||'dev-secret', csrfSecret:process.env.CSRF_SECRET||'dev-csrf', externalApiKey:process.env.EXTERNAL_API_KEY||'dev-ext', frontendUrl:process.env.FRONTEND_URL||'http://localhost:5173', paFrontendUrl:process.env.PA_FRONTEND_URL||'http://localhost:5173', paApiCopilot:process.env.PA_API_COPILOT||'', paApiKey:process.env.PA_API_KEY||'', paApiEmail:process.env.PA_API_EMAIL||'', paApiEmailSecret:process.env.PA_API_EMAIL_SECRET||'dev-email-secret', paApiEmailTimeout:Number(process.env.PA_API_EMAIL_TIMEOUT||10000), paApiEmailRetries:Number(process.env.PA_API_EMAIL_RETRIES||3)};

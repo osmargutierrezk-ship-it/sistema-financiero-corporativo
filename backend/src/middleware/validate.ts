@@ -1,0 +1,2 @@
+import { AnyZodObject } from 'zod'; import { Request,Response,NextFunction } from 'express';
+export const validate=(schema:AnyZodObject)=>(req:Request,res:Response,next:NextFunction)=>{ const r=schema.safeParse({body:req.body,query:req.query,params:req.params}); if(!r.success) return res.status(400).json({message:'Error de validación',errors:r.error.flatten()}); Object.assign(req,r.data); next(); };

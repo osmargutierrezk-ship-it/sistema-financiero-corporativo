@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: Sistema Financiero Corporativo API
+  version: 1.0.0
+servers:
+  - url: /api
+security:
+  - cookieAuth: []
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: token
+    externalApiKey:
+      type: apiKey
+      in: header
+      name: x-api-key
+paths:
+  /auth/login:
+    post:
+      summary: Inicio de sesión
+      responses:
+        '200': { description: Sesión iniciada }
+  /saldos:
+    post:
+      summary: Recibir saldo bancario desde sistema externo
+      security: [{ externalApiKey: [] }]
+      responses:
+        '201': { description: Saldo registrado }
+    get:
+      summary: Consultar saldos bancarios
+      responses:
+        '200': { description: Lista de saldos }
+  /solicitudes:
+    post:
+      summary: Recibir solicitud desde sistema externo
+      security: [{ externalApiKey: [] }]
+      responses:
+        '201': { description: Solicitud registrada }
+  /tipocambio:
+    post:
+      summary: Recibir tipo de cambio de quetzales a dólares
+      security: [{ externalApiKey: [] }]
+      responses:
+        '201': { description: Tipo de cambio registrado }
+  /requests/{id}/approve:
+    put:
+      summary: Aprobar solicitud total o parcialmente
+      responses:
+        '200': { description: Solicitud aprobada }
+  /requests/{id}/reject:
+    put:
+      summary: Rechazar solicitud
+      responses:
+        '200': { description: Solicitud rechazada }
